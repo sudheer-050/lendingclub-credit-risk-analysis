@@ -1,0 +1,70 @@
+# LendingClub Credit Risk Analysis
+
+Does charging riskier borrowers more interest actually pay off? I looked at 2.26 million LendingClub loans issued from 2007 to 2018 to find out, using SQL Server for the data work and Power BI for the dashboard.
+
+![Credit risk dashboard](images/credit_risk_dashboard.png)
+
+## Key findings
+
+- **Default rate climbs steeply with grade.** About 6% of finished grade A loans defaulted. For grade G it was nearly 50%.
+- **Grade B earned the most, not grade A.** Net return was 6.17% for B against 5.75% for A, so B's extra interest more than covered its extra defaults.
+- **After B, higher interest stops paying for the risk.** Returns fall at every grade from C (4.50%) down to F (0.52%).
+- **Grade G lost money.** Net return was **-3.74%**, so lenders in G got back less than they funded.
+- **Overall:** $34.0B funded, a 19.98% default rate and a 4.53% net return across finished loans.
+
+| Grade | Default rate | Net return |
+|-------|-------------:|-----------:|
+| A | 6.04% | 5.75% |
+| B | 13.40% | 6.17% |
+| C | 22.44% | 4.50% |
+| D | 30.38% | 3.07% |
+| E | 38.43% | 2.26% |
+| F | 45.15% | 0.52% |
+| G | 49.67% | -3.74% |
+
+## How the numbers are defined
+
+- **Finished loans:** loans marked Fully Paid, Charged Off or Default (1,348,099 loans). Loans still running are left out of default rate and return.
+- **Default rate:** Charged Off or Default, divided by finished loans.
+- **Net return:** total payments received minus funded amount, divided by funded amount.
+- **Loans at risk:** loans that are In Grace Period, Late (16-30 days) or Late (31-120 days).
+
+A caveat on the trend chart: for recent issue years, most finished loans are the ones that ended early, which skews toward defaults. That makes 2016 and 2017 look worse than they likely are, and 2018 has too few finished loans to rely on.
+
+## Data
+
+LendingClub accepted loans file, `accepted_2007_to_2018Q4.csv` (about 1.55 GB, 151 columns). The raw file isn't in this repo because of its size.
+
+## Tools
+
+SQL Server (SSMS), T-SQL, Python, Power BI (DAX), Git
+
+## Repo layout
+
+```
+sql/
+  make_staging_table.py         builds the 151-column staging table script
+  01_create_stg_loans_raw.sql   staging table
+  01b_load_stg_loans_raw.sql    BULK INSERT of the raw CSV
+  02_create_loans_clean.sql     typed, cleaned table with a default flag
+  03_default_rate_by_grade.sql
+  04_data_profile.sql
+  05_return_by_grade.sql
+powerbi/
+  lendingclub_credit_risk.pbit  Power BI template (data model and measures)
+docs/
+  requirements.md               KPIs and business questions
+  project-log.md                dated work log
+images/
+  credit_risk_dashboard.png
+```
+
+## How to reproduce
+
+1. Create a `LendingClub` database in SQL Server.
+2. Run the scripts in `sql/` in order. Update the CSV path in `01b` to where you saved the file.
+3. Open `powerbi/lendingclub_credit_risk.pbit` and point it at your SQL Server instance.
+
+## What's next
+
+This is the first of a set of dashboards. Executive, operations and collections, finance, and growth views are planned.
