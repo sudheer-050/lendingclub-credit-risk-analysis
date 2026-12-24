@@ -4,7 +4,7 @@ A dated record of every working session: what was built, why, what the results w
 
 - **Repository:** https://github.com/sudheer-050/lendingclub-credit-risk-analysis
 - **Data source:** LendingClub accepted loans, 2007 to 2018 Q4 (`accepted_2007_to_2018Q4.csv`, about 1.55 GB, 151 columns)
-- **Stack:** SQL Server + SSMS, Python, Git/GitHub, Power BI (dashboards to come)
+- **Stack:** SQL Server + SSMS, Python, Git/GitHub, Power BI
 - **Time zone for all entries:** Central Time (America/Chicago)
 
 ---
@@ -14,7 +14,7 @@ A dated record of every working session: what was built, why, what the results w
 | Phase | Target date | Status |
 |---|---|---|
 | Foundation: requirements doc, data load, SQL cleaning, data model | Dec 23 to Dec 25, 2026 | Done Dec 23 (two days early) |
-| Dashboard 1: Credit risk (publish + LinkedIn post) | Dec 28, 2026 | Not started |
+| Dashboard 1: Credit risk (publish + LinkedIn post) | Dec 28, 2026 | Built and pushed Dec 24; LinkedIn post left |
 | Dashboard 2: Executive overview | Dec 31, 2026 | Not started |
 | Dashboard 3: Operations and collections | Jan 3, 2027 | Not started |
 | Dashboard 4: Finance | Jan 6, 2027 | Not started |
@@ -44,6 +44,54 @@ Database: `LendingClub` on local SQL Server.
 ---
 
 ## Daily log
+
+### Wednesday, December 23 (about 8:52 PM to 10:03 PM CT) and Thursday, December 24, 2026 (about 10:46 AM to 11:17 AM CT)
+
+**Goal for the session:** build Dashboard 1 (credit risk), polish it, and publish it to the repo with a README.
+
+#### 1. Measures for at-risk loans (Dec 23 evening)
+- **What:** added Loans at Risk and At Risk Rate measures.
+- **Why:** default rate only covers finished loans; this shows the live loans that are already in trouble.
+- **Result:** Loans at Risk counts loan_status In Grace Period, Late (16-30 days) and Late (31-120 days). About 34K loans.
+
+#### 2. Built the credit risk page (Dec 23 evening)
+- **What:** one report page, `CreditRisk`, with 10 visuals: 4 KPI cards (Funded Amount, Default Rate, Loans at Risk, Net Return), 2 slicers (loan term, issue year), 3 charts (default rate by grade, net return by grade, default rate by issue year) and a caveat note.
+- **Why:** the page answers one question, left to right: does higher interest pay for higher risk?
+- **Result:** every chart value matches the SQL results (default rate A 6.04% to G 49.67%; net return A 5.75% to G -3.74%; overall net return 4.53%).
+- **Issue and fix:** the grade chart sorted by default rate, so A to G ran backwards. Fixed with Sort axis > grade > ascending. Charts showed a subtitle line; turned Subtitle off.
+
+#### 3. Read the trend chart correctly (Dec 23 evening)
+- **What:** checked default rate by issue year.
+- **Result:** it rises to about 23% in 2016 to 2017, then drops in 2018.
+- **Why it matters:** for recent years, the loans that already finished are mostly the ones that defaulted early, because most good loans were still being paid. Recent years read high, and 2018 has too few finished loans to rely on. Added a caveat note under the chart.
+
+#### 4. Polish (Dec 24 morning)
+- **What:** trend line set to linear with data labels off; all fonts set to Segoe UI; grade G bar on net return turned red with a conditional formatting rule (Rules, Number, from -1 to below 0); slicer header renamed to Loan Term Months; title spelled LendingClub; caveat note made smaller, grey, white background.
+- **Issue and fix:** Funded Amount showed $34.0042086bn. The newer card visual has no display units or decimal setting, so the fix was on the measure itself: Currency format with 2 decimal places. Now shows $34.00bn.
+- **Issue and fix:** Windows spell check underlined "LendingClub" in the screenshot. Turned off Highlight misspelled words (Settings > Time and language > Typing).
+
+#### 5. Published to GitHub (Dec 24 morning)
+- **What:** added README.md (findings, grade table, metric definitions, trend caveat, repo layout, how to reproduce) and images/credit_risk_dashboard.png.
+- **Issue and fix:** the first screenshot included the whole Power BI window. Retook it cropped to the canvas with Windows + Shift + S and pushed again.
+
+#### Findings
+1. Default rate climbs from 6.04% (grade A) to 49.67% (grade G).
+2. Grade B returned the most (6.17%), more than grade A (5.75%).
+3. From C to F, returns fall at every grade even though interest rises.
+4. Grade G lost money: net return -3.74%.
+
+#### Commits
+| Time | Commit | Message |
+|---|---|---|
+| Dec 24, about 11:09 AM | cb58c32 | Add credit risk dashboard and README |
+| Dec 24, about 11:17 AM | (not recorded) | Crop dashboard screenshot |
+
+#### Open items for the next session
+- [ ] LinkedIn post for Dashboard 1 (due Dec 28)
+- [ ] Optional: Power BI pbit update with the new page, if the template should include it
+- [ ] Start Dashboard 2: Executive overview (due Dec 31)
+
+---
 
 ### Wednesday, December 23, 2026, evening (about 7:34 PM to 8:50 PM CT)
 
