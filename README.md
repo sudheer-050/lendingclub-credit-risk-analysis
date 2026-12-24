@@ -2,7 +2,21 @@
 
 Does charging riskier borrowers more interest actually pay off? I looked at 2.26 million LendingClub loans issued from 2007 to 2018 to find out, using SQL Server for the data work and Power BI for the dashboard.
 
+## Dashboards
+
+### 1. Credit risk
+
 ![Credit risk dashboard](images/credit_risk_dashboard.png)
+
+### 2. Executive overview
+
+![Executive overview dashboard](images/executive_dashboard.png)
+
+Built for a leader who wants the big picture: how much was lent each year, how defaults moved, what lending earned, and where the money went by grade. It answers one decision: where should we lend more, and where should we pull back?
+
+- **Lending grew fast.** Yearly funded volume went from almost nothing in 2007 to **$7.9B in 2018**, with most of the growth after 2013.
+- **Most money went to grades B and C**, about **$9.4B** and **$9.8B**. Grade G took only $0.2B.
+- **Net return by issue year peaked at 15.57% for 2013 loans.** The chart stops at 2016, because many 2017 and 2018 loans were still being repaid when the data ends and would show as losses.
 
 ## Key findings
 
@@ -57,6 +71,7 @@ docs/
   project-log.md                dated work log
 images/
   credit_risk_dashboard.png
+  executive_dashboard.png
 ```
 
 ## How to reproduce
@@ -67,4 +82,4 @@ images/
 
 ## What's next
 
-This is the first of a set of dashboards. Executive, operations and collections, finance, and growth views are planned.
+Two of five dashboards are done. Operations and collections, finance, and growth views are planned.
