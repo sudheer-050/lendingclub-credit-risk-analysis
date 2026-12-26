@@ -77,7 +77,7 @@ Database: `LendingClub` on local SQL Server.
 #### Commits
 | Time | Commit | Message |
 |---|---|---|
-| Dec 26, about 3:55 PM | (fill in) | Add collections dashboard screenshot |
+| Dec 26, about 3:58 PM | e87c7b1 | Add collections dashboard, README section and Dec 26 log |
 
 #### Open items for the next session
 - [ ] LinkedIn post for Dashboard 1 (due Dec 28)
