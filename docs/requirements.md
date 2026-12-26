@@ -19,3 +19,37 @@ Which loans are most likely to default, and does the interest rate charged on ea
 2. **Pricing:** raise interest rates on grades where net return shows the rate doesn't cover losses.
 3. **Collections priority:** focus collections on late and grace-period loans before they charge off.
 4. **Portfolio mix:** decide how much new lending to steer toward lower-risk grades and 36-month terms.
+
+
+## 2. Executive overview
+
+### Audience
+Senior leadership. They want the big picture in one page, not the detail behind it.
+
+### KPIs
+1. **Funded volume by year:** how much we lent each year.
+2. **Default rate trend by issue year:** whether loan quality is getting better or worse.
+3. **Net return overall:** what lending actually earned.
+4. **Funded amount by grade:** where the money went.
+
+### Decision it supports
+Where should we lend more, and where should we pull back?
+
+## 3. Collections and portfolio health
+
+### Audience
+The collections and loan servicing team. They work the late accounts every day and report on them every week.
+
+### Main question
+Where is money stuck right now, and how bad is it?
+
+### KPIs
+1. **Loans by status:** count of loans that are Current, In Grace Period, Late (16 to 30 days) and Late (31 to 120 days).
+2. **Loans at risk:** loans in a grace period or late, and the At Risk Rate as a share of active loans.
+3. **At-risk loans by grade and term:** which parts of the book are falling behind most.
+4. **Recoveries on charged-off loans:** how much was collected after a loan was written off.
+
+### Decisions it supports
+1. **Work queue:** which late loans to call first, starting with the grades and terms that slip most.
+2. **Staffing:** whether the collections team needs more people as the at-risk count grows.
+3. **Early warning:** flag grades where grace-period loans are rising before they turn into charge-offs.
