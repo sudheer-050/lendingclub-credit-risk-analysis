@@ -15,8 +15,8 @@ A dated record of every working session: what was built, why, what the results w
 |---|---|---|
 | Foundation: requirements doc, data load, SQL cleaning, data model | Dec 23 to Dec 25, 2026 | Done Dec 23 (two days early) |
 | Dashboard 1: Credit risk (publish + LinkedIn post) | Dec 28, 2026 | Built and pushed Dec 24; LinkedIn post left |
-| Dashboard 2: Executive overview | Dec 31, 2026 | Not started |
-| Dashboard 3: Operations and collections | Jan 3, 2027 | Not started |
+| Dashboard 2: Executive overview | Dec 31, 2026 | Done Dec 24 (a week early) |
+| Dashboard 3: Operations and collections | Jan 3, 2027 | Done Dec 26 (a week early) |
 | Dashboard 4: Finance | Jan 6, 2027 | Not started |
 | Dashboard 5: Growth | Jan 9, 2027 | Not started |
 
@@ -44,6 +44,46 @@ Database: `LendingClub` on local SQL Server.
 ---
 
 ## Daily log
+
+### Saturday, December 26, 2026 (about 2:22 PM to 3:55 PM CT)
+
+**Goal for the session:** build Dashboard 3, the collections and portfolio health page.
+
+#### 1. Active Loans measure
+- **What:** `Active Loans = CALCULATE([Total Loans], KEEPFILTERS(loan_status IN {Current, In Grace Period, Late (16-30 days), Late (31-120 days)}))`.
+- **Why:** the base for "how much of the live book is late".
+- **Issue and fix:** the first version had no KEEPFILTERS, so CALCULATE overwrote the loan_status filter from the chart axis and every status showed the same 0.9M. Wrapping the list in KEEPFILTERS fixed it.
+
+#### 2. Snapshot date
+- **What:** `SELECT MAX(last_pymnt_date) FROM dbo.loans_clean` returned 2019-03-01.
+- **Why:** loan statuses are frozen when the data was pulled, so "Current" means current as of March 2019. Added that as a note at the top of the page.
+- **Issue and fix:** the query first failed with "Invalid object name" because the window was on master. Added `USE LendingClub;`.
+
+#### 3. Recovery measures
+- **What:** `Total Recoveries` (sum of recoveries on charged-off and defaulted loans) and `Recovery Rate` (Total Recoveries divided by the amount funded on those loans).
+- **Issue and fix:** naming the measure `Recoveries` failed because a column has that name. Renamed it Total Recoveries.
+
+#### 4. Built the Collections page
+- **What:** stacked cards (Loans at Risk, At Risk Rate, Total Recoveries), a grade by term heat map (matrix with background color, white to dark red, subtotals off), At Risk Rate by grade, Active Loans by status (labels in thousands), Recovery Rate by grade with a subtitle defining it, and a term slicer.
+- **Choice:** kept a bar chart for loan status instead of a pie, because Current is about 96% of active loans and the late statuses would be slivers.
+- **Fixes:** heat map colors were reversed at first (A orange, G light blue); reset the gradient. Removed a subtitle that repeated its chart title. Header icons were leaving a gap above the matrix; turned them off.
+
+#### Findings
+1. 34K loans at risk out of about 911K active, an at-risk rate of 3.75%.
+2. At-risk rate climbs from about 1% (grade A) to about 13% (grade G).
+3. 36-month loans fall behind more than 60-month loans in most grades (G: 15.99% vs 12.79%).
+4. $325.26M recovered after charge-off; recovery rate rises from about 6% (A) to about 10% (G).
+
+#### Commits
+| Time | Commit | Message |
+|---|---|---|
+| Dec 26, about 3:55 PM | (fill in) | Add collections dashboard screenshot |
+
+#### Open items for the next session
+- [ ] LinkedIn post for Dashboard 1 (due Dec 28)
+- [ ] Start Dashboard 4: Finance (due Jan 6), beginning with its requirements.md section
+
+---
 
 ### Wednesday, December 23 (about 8:52 PM to 10:03 PM CT) and Thursday, December 24, 2026 (about 10:46 AM to 11:17 AM CT)
 

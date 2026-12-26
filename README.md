@@ -18,6 +18,17 @@ Built for a leader who wants the big picture: how much was lent each year, how d
 - **Most money went to grades B and C**, about **$9.4B** and **$9.8B**. Grade G took only $0.2B.
 - **Net return by issue year peaked at 15.57% for 2013 loans.** The chart stops at 2016, because many 2017 and 2018 loans were still being repaid when the data ends and would show as losses.
 
+### 3. Collections and portfolio health
+
+![Collections dashboard](images/collections_dashboard.png)
+
+Built for the collections team: where is money stuck right now, and how bad is it? Loan status is a snapshot as of March 2019, the last payment month in the data.
+
+- **About 34K loans were behind on payments** out of roughly 911K still being repaid, an at-risk rate of **3.75%**. Most were 31 to 120 days late (21K), with 8K in a grace period and 4K late 16 to 30 days.
+- **At-risk rate climbs with grade**, from about 1% for grade A to about 13% for grade G.
+- **36-month loans fall behind more often than 60-month loans in most grades.** Grade G 36-month loans were at 15.99% against 12.79% for 60-month.
+- **$325.26M was recovered** on charged-off loans after they were written off. Recovery rate rises from about 6% of the amount lent for grade A to about 10% for grade G.
+
 ## Key findings
 
 - **Default rate climbs steeply with grade.** About 6% of finished grade A loans defaulted. For grade G it was nearly 50%.
@@ -42,6 +53,8 @@ Built for a leader who wants the big picture: how much was lent each year, how d
 - **Default rate:** Charged Off or Default, divided by finished loans.
 - **Net return:** total payments received minus funded amount, divided by funded amount.
 - **Loans at risk:** loans that are In Grace Period, Late (16-30 days) or Late (31-120 days).
+- **Active loans:** loans that are Current, In Grace Period or Late. At-risk rate is loans at risk divided by active loans.
+- **Recovery rate:** money collected after charge-off, divided by the amount lent on charged-off and defaulted loans.
 
 A caveat on the trend chart: for recent issue years, most finished loans are the ones that ended early, which skews toward defaults. That makes 2016 and 2017 look worse than they likely are, and 2018 has too few finished loans to rely on.
 
@@ -72,6 +85,7 @@ docs/
 images/
   credit_risk_dashboard.png
   executive_dashboard.png
+  collections_dashboard.png
 ```
 
 ## How to reproduce
@@ -82,4 +96,4 @@ images/
 
 ## What's next
 
-Two of five dashboards are done. Operations and collections, finance, and growth views are planned.
+Three of five dashboards are done. Finance and growth views are planned.
